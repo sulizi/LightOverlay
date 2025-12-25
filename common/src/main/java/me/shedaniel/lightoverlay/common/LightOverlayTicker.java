@@ -255,7 +255,7 @@ public class LightOverlayTicker {
         if (Block.isFaceFull(upperCollisionShape, Direction.UP))
             return LightOverlay.CROSS_NONE;
         // TODO: Not to hard code no redstone
-        if (blockUpperState.isSignalSource())
+        if (!LightOverlay.showOnRedstone && blockUpperState.isSignalSource())
             return LightOverlay.CROSS_NONE;
         // Check if the collision has a bump
         if (upperCollisionShape.max(Direction.Axis.Y) > 0)
